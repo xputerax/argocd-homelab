@@ -11,7 +11,8 @@ spec:
     path: apps
     directory:
       recurse: true
-      include: "*jellyfin-staging.yaml *transmission.yaml"
+      include: "*.yaml"
+      exclude: "*echo-server*"
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
