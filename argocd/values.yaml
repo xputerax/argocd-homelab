@@ -1,0 +1,7 @@
+argo-cd:
+  configs:
+    cm:
+      timeout.reconciliation: "30s"
+      timeout.reconciliation.jitter: "1s" # optional
+
+apps: {}
