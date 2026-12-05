@@ -1,6 +1,0 @@
-resources:
-- ../../base
-- ./namespace.yaml
-
-namePrefix: prod-
-namespace: echo-server-prod
