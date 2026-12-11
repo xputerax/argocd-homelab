@@ -1,0 +1,4 @@
+gateway-helm:
+  # single-node homelab: topology-injection webhook buys nothing here
+  topologyInjector:
+    enabled: false

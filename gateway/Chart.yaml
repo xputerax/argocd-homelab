@@ -1,0 +1,9 @@
+apiVersion: v2
+name: gateway
+description: Envoy Gateway (Gateway API ingress) wrapper chart
+type: application
+version: 0.1.0
+dependencies:
+  - name: gateway-helm
+    repository: oci://docker.io/envoyproxy
+    version: v1.10.1
