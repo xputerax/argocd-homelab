@@ -1,3 +1,4 @@
+{{- if $.Values.apps.monitoring -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -19,3 +20,4 @@ spec:
       - CreateNamespace=true
       # kube-prometheus-stack ships very large CRDs; client-side apply chokes on them
       - ServerSideApply=true
+{{- end -}}
