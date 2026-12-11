@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: local-path-provisioner
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/xputerax/argocd-homelab
+    targetRevision: main
+    path: local-path-provisioner
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      selfHeal: true
+    syncOptions:
+      # adopts objects owned by the k3s addon controller without evicting its fields
+      - ServerSideApply=true
+      # cluster-critical storage: flip on deliberately, never auto-delete
+      - Prune=false
