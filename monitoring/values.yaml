@@ -1,0 +1,31 @@
+kube-prometheus-stack:
+  # homelab: no alert receivers configured, so alertmanager is dead weight
+  alertmanager:
+    enabled: false
+
+  grafana:
+    persistence:
+      enabled: true
+      storageClassName: local-path
+      size: 1Gi
+
+  prometheus:
+    prometheusSpec:
+      retention: 7d
+      resources:
+        requests:
+          cpu: 200m
+          memory: 400Mi
+        limits:
+          memory: 1Gi
+      storageSpec:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: local-path
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 5Gi
+      # scrape ServiceMonitors from any app (whoami etc.), not just this chart's
+      serviceMonitorSelectorNilUsesHelmValues: false
+      podMonitorSelectorNilUsesHelmValues: false
