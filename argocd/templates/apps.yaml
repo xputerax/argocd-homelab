@@ -1,13 +1,13 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: root
+  name: apps
 spec:
   project: default
   source:
     repoURL: https://github.com/xputerax/argocd-homelab
     targetRevision: main
-    path: root
+    path: apps
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
