@@ -4,4 +4,6 @@ argo-cd:
       timeout.reconciliation: "30s"
       timeout.reconciliation.jitter: "1s" # optional
 
-apps: {}
+apps:
+  apps: false
+  infra: false
