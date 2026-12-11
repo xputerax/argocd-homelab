@@ -29,3 +29,10 @@ kube-prometheus-stack:
       # scrape ServiceMonitors from any app (whoami etc.), not just this chart's
       serviceMonitorSelectorNilUsesHelmValues: false
       podMonitorSelectorNilUsesHelmValues: false
+
+# expose grafana through the shared Gateway (gateway/ chart); grafana's built-in
+# ingress values stay off because Envoy Gateway only speaks Gateway API
+httpRoute:
+  enabled: true
+  hostnames:
+    - grafana.orb.local
