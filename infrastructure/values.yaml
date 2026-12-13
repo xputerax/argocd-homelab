@@ -1,3 +1,4 @@
 apps:
   monitoring: true
   gateway: true
+  openbao: true

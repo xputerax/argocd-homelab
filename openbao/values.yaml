@@ -1,0 +1,3 @@
+# chart defaults are homelab-ready: standalone server with pebbledb storage on a
+# PVC (default StorageClass -> local-path), ui enabled, injector webhook failurePolicy=Ignore
+openbao: {}

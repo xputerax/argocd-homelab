@@ -1,0 +1,9 @@
+apiVersion: v2
+name: openbao
+description: OpenBao (Vault fork) wrapper chart
+type: application
+version: 0.1.0
+dependencies:
+  - name: openbao
+    repository: https://openbao.github.io/openbao-helm
+    version: 0.30.8
