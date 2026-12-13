@@ -4,6 +4,9 @@ kube-prometheus-stack:
     enabled: false
 
   grafana:
+    # without a fixed password the chart generates a random one PER RENDER,
+    # which rotated the secret and rolled the deployment on every ArgoCD re-render
+    adminPassword: prom-operator
     persistence:
       enabled: true
       storageClassName: local-path
