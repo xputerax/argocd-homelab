@@ -36,3 +36,5 @@ httpRoute:
   enabled: true
   hostnames:
     - grafana.orb.local
+    # orbstack wildcard *.k8s.orb.local routes to this gateway from the Mac, no /etc/hosts
+    - grafana.k8s.orb.local
